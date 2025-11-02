@@ -9,7 +9,10 @@ set -ouex pipefail
 # List of rpmfusion packages can be found here:
 # https://mirrors.rpmfusion.org/mirrorlist?path=free/fedora/updates/39/x86_64/repoview/index.html&protocol=https&redirect=1
 
-dnf5 -y install firefox
+# ========== cage compositor & firefox ==========
+dnf5 -y install cage firefox
+systemctl enable firefox
+systemctl set-default graphical.target
 
 # ========== keyd ==========
 dnf5 -y copr enable alternateved/keyd
@@ -23,3 +26,9 @@ systemctl enable ydotool
 
 # ========== htpc-cec ==========
 systemctl enable htpc-cec
+
+# ========== htpc-homepage ==========
+wget https://github.com/oven-sh/bun/releases/latest/download/bun-linux-x64.zip
+unzip bun-linux-x64.zip
+cp bun-linux-x64/bun /usr/bin
+systemctl enable htpc-homepage

@@ -4,9 +4,11 @@
 - [x] write htpc-cec program and daemon to control TVs using libcec
 - [x] run firefox fullscreen at startup with custom profile
 - [x] don't run steam at startup (switch to non-bazzite image)
-- [ ] make a website chooser with settings to add a site
-- [ ] prevent new tabs from opening in firefox
-- [ ] prevent desktop from showing up briefly during startup
+- [x] make a website chooser with settings to add a site
+- [x] prevent new tabs from opening in firefox
+- [x] prevent desktop from showing up briefly during startup (by using cage compositor)
+- [ ] cage issues: no right click (do we actually need that?), test back buttons and other keybinds, how to prefer dark mode (maybe firefox option?), how to scale mouse cursor
+- [ ] test a full fresh install on actual hardware
 
 ## How to build
 

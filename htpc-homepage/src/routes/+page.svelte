@@ -30,8 +30,6 @@
         </Item.Root>
       </div>
     {/each}
-    <a href="http://about:settings">settings</a>
     <!-- Add a website -->
-    <!-- Firefox settings -->
   </Item.Group>
 </div>

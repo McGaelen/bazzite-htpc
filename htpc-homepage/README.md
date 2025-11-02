@@ -1,9 +1,9 @@
 # TODO
 - [x] init basic interface
+- [ ] create config file if not present
 - [ ] add sites, automatically get favicon and title using PWA manifest or links in <head>
 - [ ] delete sites
 - [ ] arrow keys to move around
-- [ ] create config file if not present
 - [ ] build and deploy in container image
 
 # sv

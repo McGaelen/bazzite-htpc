@@ -93,8 +93,14 @@ build-htpc-cec:
     cp dist/htpc-cec ../system_files/usr/bin
     cp dist/htpc-cecd ../system_files/usr/bin
 
+[working-directory: 'htpc-homepage']
+build-htpc-homepage:
+    #!/usr/bin/env bash
+    bun --bun run build
+    cp -R build ../build_files
+
 # Build the image using the specified parameters
-build $target_image=image_name $tag=default_tag: build-htpc-cec clean-firefox-profile
+build $target_image=image_name $tag=default_tag: build-htpc-cec build-htpc-homepage clean-firefox-profile
     #!/usr/bin/env bash
 
     BUILD_ARGS=()
