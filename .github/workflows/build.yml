@@ -52,6 +52,11 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v6
 
+      - name: Install Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
       - name: Install htpc-cec deps
         run: ./htpc-cec/install_deps_ubuntu.sh
 
