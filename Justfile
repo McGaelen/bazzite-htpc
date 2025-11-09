@@ -68,6 +68,21 @@ sudoif command *args:
     }
     sudoif {{ command }} {{ args }}
 
+[working-directory: 'htpc-cec']
+build-htpc-cec:
+    #!/usr/bin/env bash
+    uv run pyinstaller htpc-cec.spec
+    uv run pyinstaller htpc-cecd.spec
+    cp dist/htpc-cec ../system_files/usr/bin
+    cp dist/htpc-cecd ../system_files/usr/bin
+
+[working-directory: 'htpc-homepage']
+build-htpc-homepage:
+    #!/usr/bin/env bash
+    bun --bun run build
+    rm -rf ../system_files/usr/bin/htpc-homepage
+    cp -R build ../system_files/usr/bin/htpc-homepage
+
 # This Justfile recipe builds a container image using Podman.
 #
 # Arguments:
@@ -84,21 +99,6 @@ sudoif command *args:
 #
 # This will build an image 'aurora:lts' with DX and GDX enabled.
 #
-
-[working-directory: 'htpc-cec']
-build-htpc-cec:
-    #!/usr/bin/env bash
-    uv run pyinstaller htpc-cec.spec
-    uv run pyinstaller htpc-cecd.spec
-    cp dist/htpc-cec ../system_files/usr/bin
-    cp dist/htpc-cecd ../system_files/usr/bin
-
-[working-directory: 'htpc-homepage']
-build-htpc-homepage:
-    #!/usr/bin/env bash
-    bun --bun run build
-    cp -R build ../build_files
-
 # Build the image using the specified parameters
 build $target_image=image_name $tag=default_tag: build-htpc-cec build-htpc-homepage clean-firefox-profile
     #!/usr/bin/env bash
@@ -176,6 +176,9 @@ _rootful_load_image $target_image=image_name $tag=default_tag:
 _build-bib $target_image $tag $type $config: (_rootful_load_image target_image tag)
     #!/usr/bin/env bash
     set -euo pipefail
+
+    # CUSTOMIZATION: remove this directory before building, or else it will complain that the disk already exists
+    rm -rf output/
 
     args="--type ${type} "
     args+="--use-librepo=True "

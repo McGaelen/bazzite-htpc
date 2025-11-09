@@ -20,6 +20,72 @@ declare global {
       faviconUrl?: string
     }
   }
+
+  namespace KSD {
+    interface Config {
+      features: number
+      outputs: Output[]
+      screen: Screen
+      tabletModeAvailable: boolean
+      tabletModeEngaged: boolean
+    }
+
+    interface Output {
+      brightness: number
+      clones: unknown[]
+      connected: boolean
+      currentModeId: string
+      ddcCiAllowed: boolean
+      enabled: boolean
+      followPreferredMode: boolean
+      hdr: boolean
+      iccProfilePath: string
+      icon: string
+      id: number
+      maxBpc: number
+      modes: OutputMode[]
+      name: string
+      overscan: number
+      pos: Position
+      preferredModes: string[]
+      priority: number
+      replicationSource: number
+      rgbRange: number
+      rotation: number
+      scale: number
+      'sdr-brightness': number
+      size: Size
+      sizeMM: Size
+      type: number
+      vrrPolicy: number
+      wcg: boolean
+    }
+
+    interface OutputMode {
+      id: string
+      name: string
+      refreshRate: number
+      size: Size
+    }
+
+    interface Screen {
+      id: number
+      maxActiveOutputsCount: number
+      currentSize: Size
+      maxSize: Size
+      minSize: Size
+    }
+
+    interface Size {
+      height: number
+      width: number
+    }
+
+    interface Position {
+      x: number
+      y: number
+    }
+  }
 }
 
 export {}

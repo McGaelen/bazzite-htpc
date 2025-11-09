@@ -9,10 +9,8 @@ set -ouex pipefail
 # List of rpmfusion packages can be found here:
 # https://mirrors.rpmfusion.org/mirrorlist?path=free/fedora/updates/39/x86_64/repoview/index.html&protocol=https&redirect=1
 
-# ========== cage compositor & firefox ==========
-dnf5 -y install cage firefox
-systemctl enable firefox
-systemctl set-default graphical.target
+# ========== firefox ==========
+dnf5 -y install firefox
 
 # ========== keyd ==========
 dnf5 -y copr enable alternateved/keyd
@@ -32,3 +30,10 @@ wget https://github.com/oven-sh/bun/releases/latest/download/bun-linux-x64.zip
 unzip bun-linux-x64.zip
 cp bun-linux-x64/bun /usr/bin
 systemctl enable htpc-homepage
+
+# ========== auto-unlock ==========
+groupadd nopasswdlogin
+# Allow logging in with no password for users in the group "nopasswdlogin"
+echo "auth        sufficient  pam_succeed_if.so user ingroup nopasswdlogin" >> /etc/pam.d/sddm
+# Allow unlocking the lock screen with no password for users in the group "nopasswdlogin"
+echo "auth        sufficient  pam_succeed_if.so user ingroup nopasswdlogin" >> /etc/pam.d/kde

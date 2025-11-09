@@ -1,7 +1,9 @@
 [Unit]
-Description=CEC Daemon
+Description=Homepage for launching streaming services
 
 [Service]
+Type=simple
+User=bazzite
 Environment="HOMEPAGE_CONFIG_LOCATION=/var/htpc-homepage-config.json"
 ExecStart=/usr/bin/bun run /usr/bin/htpc-homepage/index.js
 Restart=on-abnormal

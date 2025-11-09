@@ -1,8 +1,8 @@
 [[customizations.filesystem]]
 mountpoint = "/"
-minsize = "20 GiB"
+minsize = "5 GiB"
 
 [[customizations.user]]
 name = "bazzite"
 password = "bazzite"
-groups = ["wheel"] # TODO: remove this!!!
+groups = ["wheel", "nopasswdlogin"] # TODO: remove "wheel"!!!

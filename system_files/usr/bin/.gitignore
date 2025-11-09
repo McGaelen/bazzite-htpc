@@ -1,5 +1,6 @@
 # This directory usually contains build artifacts that need to be on the path
 # (but we don't want to commit those build artifacts)
+# Exclusions can be added with `!`
 
 *
 !.gitignore
