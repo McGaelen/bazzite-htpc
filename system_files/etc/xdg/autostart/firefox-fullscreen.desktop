@@ -1,7 +1,7 @@
 [Desktop Entry]
 Version=1.0
 Type=Application
-Exec=firefox --kiosk --profile /var/firefox-profile
+Exec=flatpak run org.mozilla.firefox -- --kiosk --profile /var/firefox-profile
 Terminal=false
 X-MultipleArgs=false
 Icon=org.mozilla.firefox

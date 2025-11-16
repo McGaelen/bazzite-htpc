@@ -76,13 +76,6 @@ build-htpc-cec:
     cp dist/htpc-cec ../system_files/usr/bin
     cp dist/htpc-cecd ../system_files/usr/bin
 
-[working-directory: 'htpc-homepage']
-build-htpc-homepage:
-    #!/usr/bin/env bash
-    bun --bun run build
-    rm -rf ../system_files/usr/bin/htpc-homepage
-    cp -R build ../system_files/usr/bin/htpc-homepage
-
 # This Justfile recipe builds a container image using Podman.
 #
 # Arguments:
@@ -100,7 +93,7 @@ build-htpc-homepage:
 # This will build an image 'aurora:lts' with DX and GDX enabled.
 #
 # Build the image using the specified parameters
-build $target_image=image_name $tag=default_tag: build-htpc-cec build-htpc-homepage clean-firefox-profile
+build $target_image=image_name $tag=default_tag: build-htpc-cec clean-firefox-profile
     #!/usr/bin/env bash
 
     BUILD_ARGS=()
